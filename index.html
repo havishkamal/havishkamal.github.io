@@ -91,6 +91,7 @@ const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";
 const EVENTS = [
   { name: "Inter Foundry & Inter DieCast Expo", date: "September 2026 · CODISSIA, Coimbatore",
     details: "Attended as a student visitor. I explored whether IT and data analytics can identify, measure and analyse where lost time occurs in a manufacturing process. My longer-term idea is a simple tool that turns process-time data into useful insights for reducing it.",
+    link: "https://github.com/havishkamal/Manufacturing-Time-Analyzer",
     image: "foundry_expo.jpg", caption: "My student visitor badge" },
   { name: "Fund My Crazy 2026 (Google Gemini)", date: "2026",
     details: "Submitted Water-Positive AI City, a concept in which AI data-centre campuses help recover and reuse urban water.",
@@ -150,6 +151,7 @@ events.forEach(e => {
   const card = el("article");
   card.className = "card";
   card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
+  if (e.link) card.append(el("a", "View prototype code (in progress)", e.link));
   if (e.image) {
     const img = el("img");
     img.alt = "";
