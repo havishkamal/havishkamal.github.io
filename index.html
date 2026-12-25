@@ -89,6 +89,9 @@ const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";
 // Add one line per event, inside the square brackets:
 // { name: "Event name", date: "Month Year", details: "What you did" },
 const EVENTS = [
+  { name: "Inter Foundry & Inter DieCast Expo", date: "September 2026 · CODISSIA, Coimbatore",
+    details: "Attended as a student visitor. I explored whether IT and data analytics can identify, measure and analyse where lost time occurs in a manufacturing process. My longer-term idea is a simple tool that turns process-time data into useful insights for reducing it.",
+    image: "foundry_expo.jpg", caption: "My student visitor badge" },
   { name: "Fund My Crazy 2026 (Google Gemini)", date: "2026",
     details: "Submitted Water-Positive AI City, a concept in which AI data-centre campuses help recover and reuse urban water.",
     image: "fund_my_crazy.jpg", caption: "Concept image made with Google Gemini" },
@@ -153,7 +156,7 @@ events.forEach(e => {
     // If the picture fails to load, ask for a fresh copy once
     img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
     img.src = e.image;
-    img.style.width = "100%";
+    img.style.maxWidth = "100%";
     img.style.display = "block";
     card.style.gridColumn = "1 / -1";
     card.append(img, el("p", e.caption || ""));
