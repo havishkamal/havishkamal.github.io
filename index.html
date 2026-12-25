@@ -48,7 +48,7 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <main>
   <section id="about" class="wrap">
     <h2>About</h2>
-    <p>I am a first-year IT student interested in web development,applied software and agentic AI. This portfolio records the projects I build during my engineering journey.</p>
+    <p>I am a first-year IT student interested in web development and applied software. This portfolio records the projects I build during my degree.</p>
   </section>
 
   <section id="projects" class="wrap">
@@ -83,11 +83,14 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <script>
 // ===== YOUR SETTINGS =====
 const GITHUB_USERNAME = "";  // needed only if the site is not on github.io
-const EMAIL = "rhkatlier@gmail.com";            // e.g. "you@example.com"
-const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";         // full profile link
+const EMAIL = "";            // e.g. "you@example.com"
+const LINKEDIN = "";         // full profile link
 // Add one line per event, inside the square brackets:
 // { name: "Event name", date: "Month Year", details: "What you did" },
 const EVENTS = [
+  { name: "Fund My Crazy 2026 (Google Gemini)", date: "2026",
+    details: "Submitted Water-Positive AI City, a concept in which AI data-centre campuses help recover and reuse urban water.",
+    image: "water-positive-city.jpg", caption: "Concept image made with Google Gemini" },
 ];
 // =========================
 
@@ -141,6 +144,14 @@ EVENTS.forEach(e => {
   const card = el("article");
   card.className = "card";
   card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
+  if (e.image) {
+    const img = el("img");
+    img.src = e.image; img.alt = e.name + " concept image";
+    img.style.width = "100%";
+    img.style.display = "block";
+    card.style.gridColumn = "1 / -1";
+    card.append(img, el("p", e.caption || ""));
+  }
   document.getElementById("eventlist").append(card);
 });
 document.getElementById("noevents").hidden = EVENTS.length > 0;
