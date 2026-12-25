@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Havish Kamal | Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:wght@600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#0b1324;--muted:#4b5563;--line:#d9dde5;--navy:#0b1324;--gold:#d9b974}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111827;--card:#1a2335;--ink:#eef1f7;--muted:#b6bfd0;--line:#313c54}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+h2{font-size:2.2rem;margin:0 0 20px}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:24px}
+header{color:#fff;background:var(--navy) linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/64px 64px}
+nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:1px solid #2a344c}
+nav div{display:flex;flex-wrap:wrap;gap:24px}
+nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--gold);color:var(--gold)}
+.hero{padding-top:56px;padding-bottom:64px}
+.hero h1{font-size:clamp(2.6rem,8vw,4.2rem);margin:0 0 8px}
+.hero p{color:#c3c9d8;margin:0;max-width:36rem}
+main{min-height:55vh}
+section{padding-top:56px;padding-bottom:56px}
+section[hidden]{display:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px}
+.card h3{margin:0 0 8px;overflow-wrap:anywhere}
+.card p{color:var(--muted)}
+.card a{display:inline-block;margin-right:16px;font-weight:600}
+.muted{color:var(--muted)}
+footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <nav class="wrap"><strong>Havish Kamal</strong>
+    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+  </nav>
+  <div class="wrap hero">
+    <h1>Havish Kamal</h1>
+    <p>B.Tech Information Technology (2026–2030), Government College of Technology, Coimbatore</p>
+  </div>
+</header>
+
+<main>
+  <section id="about" class="wrap">
+    <h2>About</h2>
+    <p>I am a first-year IT student interested in web development,applied software and agetic ai. This portfolio records the projects I build during my engineering journey.</p>
+  </section>
+
+  <section id="projects" class="wrap">
+    <h2>Projects</h2>
+    <p id="status" class="muted"></p>
+    <div id="list" class="grid"></div>
+  </section>
+
+  <section id="skills" class="wrap">
+    <h2>Skills</h2>
+    <!-- Edit these so they list only what you know -->
+    <div class="grid">
+      <div class="card"><h3>Programming</h3><p>Python, JavaScript, C</p></div>
+      <div class="card"><h3>Web</h3><p>HTML, CSS</p></div>
+      <div class="card"><h3>Tools</h3><p>Git, GitHub</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="wrap">
+    <h2>Contact</h2>
+    <p id="links" class="muted">Contact details coming soon.</p>
+  </section>
+</main>
+<footer>© 2026 Havish Kamal</footer>
+
+<script>
+// ===== YOUR SETTINGS =====
+const GITHUB_USERNAME = "";  // needed only if the site is not on github.io
+const EMAIL = "rhkatlier@gmail.com";            // e.g. "you@example.com"
+const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";         // full profile link
+// =========================
+
+const user = GITHUB_USERNAME ||
+  (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "");
+
+function el(tag, text, href) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (href) { node.href = href; node.target = "_blank"; node.rel = "noopener"; }
+  return node;
+}
+
+function showTab() {
+  const ids = ["about", "projects", "skills", "contact"];
+  const current = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
+  ids.forEach(id => document.getElementById(id).hidden = id !== current);
+  document.querySelectorAll("nav a").forEach(a => {
+    if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+}
+addEventListener("hashchange", showTab);
+showTab();
+
+// Projects: every public repository with the topic "portfolio"
+async function loadProjects() {
+  const status = document.getElementById("status");
+  if (!user) return;
+  try {
+    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=created`);
+    if (!res.ok) throw new Error(res.status);
+    const repos = (await res.json()).filter(r => (r.topics || []).includes("portfolio"));
+    repos.forEach(r => {
+      const card = el("article");
+      card.className = "card";
+      card.append(el("h3", r.name.replace(/[-_]/g, " ")), el("p", r.description || ""));
+      if (r.language) card.append(el("p", r.language));
+      card.append(el("a", "View code", r.html_url));
+      if (/^https?:\/\//.test(r.homepage || "")) card.append(el("a", "Live demo", r.homepage));
+      document.getElementById("list").append(card);
+    });
+  } catch (e) {
+    status.textContent = "Projects could not be loaded. Please try again later.";
+  }
+}
+loadProjects();
+
+const contacts = [];
+if (EMAIL) contacts.push(el("a", "Email", "mailto:" + EMAIL));
+if (user) contacts.push(el("a", "GitHub", "https://github.com/" + user));
+if (LINKEDIN) contacts.push(el("a", "LinkedIn", LINKEDIN));
+if (contacts.length) {
+  const box = document.getElementById("links");
+  box.textContent = "";
+  contacts.forEach(a => box.append(a, " \u00a0 "));
+}
+</script>
+</body>
+</html>
