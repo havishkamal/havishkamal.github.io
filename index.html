@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Havish Kamal | Portfolio</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:wght@600&display=swap">
@@ -83,8 +84,8 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <script>
 // ===== YOUR SETTINGS =====
 const GITHUB_USERNAME = "";  // needed only if the site is not on github.io
-const EMAIL = "";            // e.g. "you@example.com"
-const LINKEDIN = "";         // full profile link
+const EMAIL = "rhkatlier@gmail.com";            // e.g. "you@example.com"
+const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";         // full profile link
 // Add one line per event, inside the square brackets:
 // { name: "Event name", date: "Month Year", details: "What you did" },
 const EVENTS = [
@@ -146,7 +147,10 @@ EVENTS.forEach(e => {
   card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
   if (e.image) {
     const img = el("img");
-    img.src = e.image; img.alt = e.name + " concept image";
+    img.alt = "";
+    // If the picture fails to load, ask for a fresh copy once
+    img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
+    img.src = e.image;
     img.style.width = "100%";
     img.style.display = "block";
     card.style.gridColumn = "1 / -1";
