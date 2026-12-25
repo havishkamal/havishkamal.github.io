@@ -94,8 +94,9 @@ const EVENTS = [
     image: "fund_my_crazy.jpg", caption: "Concept image made with Google Gemini" },
 ];
 // =========================
-
-const user = GITHUB_USERNAME ||
+</script>
+<script>
+const user = (typeof GITHUB_USERNAME === "string" && GITHUB_USERNAME) ||
   (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "");
 
 function el(tag, text, href) {
@@ -141,11 +142,8 @@ async function loadProjects() {
 }
 loadProjects();
 
-EVENTS.forEach(e => {
+const events = typeof EVENTS === "undefined" ? [] : EVENTS;
+events.forEach(e => {
   const card = el("article");
   card.className = "card";
-  card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
-  if (e.image) {
-    const img = el("img");
-    img.alt = "";
-    // If the picture fails to load, as
+  card.append(el("h3", e.name), el("p", e.date), el(
