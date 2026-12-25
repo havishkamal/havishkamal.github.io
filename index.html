@@ -37,7 +37,7 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <body>
 <header>
   <nav class="wrap"><strong>Havish Kamal</strong>
-    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#events">Events</a><a href="#contact">Contact</a></div>
   </nav>
   <div class="wrap hero">
     <h1>Havish Kamal</h1>
@@ -48,7 +48,7 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <main>
   <section id="about" class="wrap">
     <h2>About</h2>
-    <p>I am a first-year IT student interested in web development,applied software and agetic ai. This portfolio records the projects I build during my engineering journey.</p>
+    <p>I am a first-year IT student interested in web development and applied software. This portfolio records the projects I build during my degree.</p>
   </section>
 
   <section id="projects" class="wrap">
@@ -61,10 +61,16 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
     <h2>Skills</h2>
     <!-- Edit these so they list only what you know -->
     <div class="grid">
-      <div class="card"><h3>Programming</h3><p>Python, JavaScript, C</p></div>
+      <div class="card"><h3>Programming</h3><p>Python, JavaScript</p></div>
       <div class="card"><h3>Web</h3><p>HTML, CSS</p></div>
       <div class="card"><h3>Tools</h3><p>Git, GitHub</p></div>
     </div>
+  </section>
+
+  <section id="events" class="wrap">
+    <h2>Events</h2>
+    <p id="noevents" class="muted">No events added yet.</p>
+    <div id="eventlist" class="grid"></div>
   </section>
 
   <section id="contact" class="wrap">
@@ -77,8 +83,12 @@ footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
 <script>
 // ===== YOUR SETTINGS =====
 const GITHUB_USERNAME = "";  // needed only if the site is not on github.io
-const EMAIL = "rhkatlier@gmail.com";            // e.g. "you@example.com"
-const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";         // full profile link
+const EMAIL = "";            // e.g. "you@example.com"
+const LINKEDIN = "";         // full profile link
+// Add one line per event, inside the square brackets:
+// { name: "Event name", date: "Month Year", details: "What you did" },
+const EVENTS = [
+];
 // =========================
 
 const user = GITHUB_USERNAME ||
@@ -92,7 +102,7 @@ function el(tag, text, href) {
 }
 
 function showTab() {
-  const ids = ["about", "projects", "skills", "contact"];
+  const ids = ["about", "projects", "skills", "events", "contact"];
   const current = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
   ids.forEach(id => document.getElementById(id).hidden = id !== current);
   document.querySelectorAll("nav a").forEach(a => {
@@ -114,8 +124,9 @@ async function loadProjects() {
     repos.forEach(r => {
       const card = el("article");
       card.className = "card";
-      card.append(el("h3", r.name.replace(/[-_]/g, " ")), el("p", r.description || ""));
-      if (r.language) card.append(el("p", r.language));
+      const [about, skills] = (r.description || "").split(/skills learnt\s*:/i);
+      card.append(el("h3", r.name.replace(/[-_]/g, " ")), el("p", about.trim()));
+      if (skills) card.append(el("p", "Skills learnt: " + skills.trim()));
       card.append(el("a", "View code", r.html_url));
       if (/^https?:\/\//.test(r.homepage || "")) card.append(el("a", "Live demo", r.homepage));
       document.getElementById("list").append(card);
@@ -125,6 +136,14 @@ async function loadProjects() {
   }
 }
 loadProjects();
+
+EVENTS.forEach(e => {
+  const card = el("article");
+  card.className = "card";
+  card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
+  document.getElementById("eventlist").append(card);
+});
+document.getElementById("noevents").hidden = EVENTS.length > 0;
 
 const contacts = [];
 if (EMAIL) contacts.push(el("a", "Email", "mailto:" + EMAIL));
