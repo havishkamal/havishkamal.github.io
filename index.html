@@ -148,27 +148,4 @@ EVENTS.forEach(e => {
   if (e.image) {
     const img = el("img");
     img.alt = "";
-    // If the picture fails to load, ask for a fresh copy once
-    img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
-    img.src = e.image;
-    img.style.width = "100%";
-    img.style.display = "block";
-    card.style.gridColumn = "1 / -1";
-    card.append(img, el("p", e.caption || ""));
-  }
-  document.getElementById("eventlist").append(card);
-});
-document.getElementById("noevents").hidden = EVENTS.length > 0;
-
-const contacts = [];
-if (EMAIL) contacts.push(el("a", "Email", "mailto:" + EMAIL));
-if (user) contacts.push(el("a", "GitHub", "https://github.com/" + user));
-if (LINKEDIN) contacts.push(el("a", "LinkedIn", LINKEDIN));
-if (contacts.length) {
-  const box = document.getElementById("links");
-  box.textContent = "";
-  contacts.forEach(a => box.append(a, " \u00a0 "));
-}
-</script>
-</body>
-</html>
+    // If the picture fails to load, as
