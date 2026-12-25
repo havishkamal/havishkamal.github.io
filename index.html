@@ -146,4 +146,30 @@ const events = typeof EVENTS === "undefined" ? [] : EVENTS;
 events.forEach(e => {
   const card = el("article");
   card.className = "card";
-  card.append(el("h3", e.name), el("p", e.date), el(
+    card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
+  if (e.image) {
+    const img = el("img");
+    img.alt = "";
+    img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
+    img.src = e.image;
+    img.style.width = "100%";
+    img.style.display = "block";
+    card.style.gridColumn = "1 / -1";
+    card.append(img, el("p", e.caption || ""));
+  }
+  document.getElementById("eventlist").append(card);
+});
+document.getElementById("noevents").hidden = events.length > 0;
+
+const contacts = [];
+if (typeof EMAIL === "string" && EMAIL) contacts.push(el("a", "Email", "mailto:" + EMAIL));
+if (user) contacts.push(el("a", "GitHub", "https://github.com/" + user));
+if (typeof LINKEDIN === "string" && LINKEDIN) contacts.push(el("a", "LinkedIn", LINKEDIN));
+if (contacts.length) {
+  const box = document.getElementById("links");
+  box.textContent = "";
+  contacts.forEach(a => box.append(a, " \u00a0 "));
+}
+</script>
+</body>
+</html>
