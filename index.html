@@ -146,10 +146,11 @@ const events = typeof EVENTS === "undefined" ? [] : EVENTS;
 events.forEach(e => {
   const card = el("article");
   card.className = "card";
-    card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
+  card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
   if (e.image) {
     const img = el("img");
     img.alt = "";
+    // If the picture fails to load, ask for a fresh copy once
     img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
     img.src = e.image;
     img.style.width = "100%";
