@@ -1,182 +1,165 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="Cache-Control" content="no-cache">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Havish Kamal | Portfolio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Fraunces:wght@600&display=swap">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Havish Kamal | Utility Tools Developer</title>
 <style>
-:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#0b1324;--muted:#4b5563;--line:#d9dde5;--navy:#0b1324;--gold:#d9b974}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111827;--card:#1a2335;--ink:#eef1f7;--muted:#b6bfd0;--line:#313c54}}
+:root{color-scheme:light;--bg:#f4f7fc;--panel:#fff;--text:#0c1a30;--muted:#51617a;--line:#d8e1ee;--accent:#1558d6;--hw:#00707f}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#071120;--panel:#0f1f39;--text:#e8f0fb;--muted:#9fb1cc;--line:#203655;--accent:#6ea8ff;--hw:#3fd6e8}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
-h2{font-size:2.2rem;margin:0 0 20px}
-a{color:inherit}
-.wrap{max-width:1040px;margin:0 auto;padding:24px}
-header{color:#fff;background:var(--navy) linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/64px 64px}
-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-bottom:1px solid #2a344c}
-nav div{display:flex;flex-wrap:wrap;gap:24px}
-nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
-nav a[aria-current]{border-color:var(--gold);color:var(--gold)}
-.hero{padding-top:56px;padding-bottom:64px}
-.hero h1{font-size:clamp(2.6rem,8vw,4.2rem);margin:0 0 8px}
-.hero p{color:#c3c9d8;margin:0;max-width:36rem}
-main{min-height:55vh}
-section{padding-top:56px;padding-bottom:56px}
-section[hidden]{display:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);padding:24px}
-.card h3{margin:0 0 8px;overflow-wrap:anywhere}
-.card p{color:var(--muted)}
-.card a{display:inline-block;margin-right:16px;font-weight:600}
+body{margin:0;background:var(--bg);color:var(--text);font:1.07rem/1.65 "Source Sans 3",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .7rem}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid #3fd6e8;outline-offset:2px}
+.wrap{width:100%;max-width:68rem;margin:auto;padding-left:1.25rem;padding-right:1.25rem}
+.top{background:#081426;position:sticky;top:0;z-index:2}
+nav{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.8rem;padding-bottom:.8rem;align-items:center}
+nav a{color:#b4c5e0;text-decoration:none;padding:.25rem .8rem;border-radius:.4rem}
+nav a:first-child{margin-right:auto;color:#fff;font:700 1.1rem Sora,sans-serif;padding-left:0}
+nav a:hover,nav a[aria-current]{color:#fff;background:#1a3358}
+.hero{background:linear-gradient(130deg,#081426 45%,#10366b);color:#e8f0fb;padding:5rem 0}
+.hero h1{font-size:clamp(2.3rem,6.5vw,4.2rem);max-width:16ch}
+.hero p{color:#b4c5e0;max-width:36rem;font-size:1.2rem}
+.btn{display:inline-block;background:#3fd6e8;color:#061221;font-weight:600;text-decoration:none;padding:.6rem 1.3rem;border-radius:.4rem;margin:1rem .75rem 0 0}
+.btn.ghost{background:none;color:#e8f0fb;border:1px solid #5a7bab}
+main{flex:1;padding-top:3rem;padding-bottom:4rem}
+h1.title{font-size:2.4rem}
+.cards,#list,.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin-top:1.5rem}
+.card,.row,.events article{background:var(--panel);border:1px solid var(--line);border-radius:.8rem;padding:1.5rem}
+.card{text-decoration:none;color:var(--text);border-top:4px solid var(--accent)}
+.card.hw{border-top-color:var(--hw)}
+.row{display:flex;flex-direction:column;align-items:flex-start;gap:.5rem}
+.row:hover,a.card:hover{border-color:var(--accent)}
+.row p{margin:0 0 .5rem}
+.row a{margin-right:1.25rem;font-weight:600}
+.kind{color:var(--accent);font-weight:600;font-size:.95rem}
+.kind.hw{color:var(--hw)}
 .muted{color:var(--muted)}
-footer{background:var(--navy);color:#c3c9d8;text-align:center;padding:20px}
-</style>
-</head>
-<body>
-<header>
-  <nav class="wrap"><strong>Havish Kamal</strong>
-    <div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#events">Events</a><a href="#contact">Contact</a></div>
-  </nav>
-  <div class="wrap hero">
-    <h1>Havish Kamal</h1>
-    <p>B.Tech Information Technology (2026–2030), Government College of Technology, Coimbatore</p>
-  </div>
-</header>
-
-<main>
-  <section id="about" class="wrap">
-    <h2>About</h2>
-    <p>I am a first-year IT student interested in web development, applied software and agentic AI.</p>
-    <p>I believe in two principles: <strong>learn by doing</strong>, and <strong>build slowly, in public</strong>. That is why I document my work on this website for anyone to see.</p>
-  </section>
-
-  <section id="projects" class="wrap">
-    <h2>Projects</h2>
-    <p id="status" class="muted"></p>
-    <div id="list" class="grid"></div>
-  </section>
-
-  <section id="skills" class="wrap">
-    <h2>Skills</h2>
-    <!-- Edit these so they list only what you know -->
-    <div class="grid">
-      <div class="card"><h3>Programming</h3><p>Python, JavaScript</p></div>
-      <div class="card"><h3>Web</h3><p>HTML, CSS</p></div>
-      <div class="card"><h3>Tools</h3><p>Git, GitHub</p></div>
-    </div>
-  </section>
-
-  <section id="events" class="wrap">
-    <h2>Events</h2>
-    <p id="noevents" class="muted" hidden>No events added yet.</p>
-    <div id="eventlist" class="grid"></div>
-  </section>
-
-  <section id="contact" class="wrap">
-    <h2>Contact</h2>
-    <p id="links" class="muted">Contact details coming soon.</p>
-  </section>
+.filters{display:flex;flex-wrap:wrap;gap:.5rem}
+button{font:inherit;padding:.35rem 1.1rem;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:2rem;cursor:pointer}
+button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.events img{width:100%;height:14rem;object-fit:contain}
+footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:1.5rem}
+</style></head><body><div class="top"><nav class="wrap"><a href="#home">Havish Kamal</a><a href="#projects">Projects</a><a href="#events">Events</a><a href="#contact">Contact</a></nav></div><div id="p-index" class="pg">
+<header class="hero"><div class="wrap"><h1>Tools that make computing simpler</h1>
+<p>I’m Havish Kamal, a utility tools developer building for software and the hardware it runs on.</p>
+<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div></header>
+<main class="wrap">
+<h2>What I build</h2>
+<div class="cards">
+<a class="card" href="#software"><h3>Software utilities</h3>Productivity, developer and file tools that save you time.</a>
+<a class="card hw" href="#hardware"><h3>Hardware utilities</h3>Monitoring, diagnostics and system information for your computer.</a>
+</div>
 </main>
-<footer>© 2026 Havish Kamal</footer>
+</div>
+<div id="p-projects" class="pg">
 
-<script>
-// ===== YOUR SETTINGS =====
-const GITHUB_USERNAME = "";  // needed only if the site is not on github.io
-const EMAIL = "rhkatlier@gmail.com";            // e.g. "you@example.com"
-const LINKEDIN = "https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/";         // full profile link
-// Add one line per event, inside the square brackets:
-// { name: "Event name", date: "Month Year", details: "What you did" },
-const EVENTS = [
-  { name: "Inter Foundry & Inter DieCast Expo", date: "September 2026 · CODISSIA, Coimbatore",
-    details: "Attended as a student visitor. I explored whether IT and data analytics can identify, measure and analyse where lost time occurs in a manufacturing process. My longer-term idea is a simple tool that turns process-time data into useful insights for reducing it.",
-    link: "https://github.com/havishkamal/Manufacturing-Time-Analyzer",
-    image: "foundry_expo.jpg", caption: "My student visitor badge" },
-  { name: "Fund My Crazy 2026 (Google Gemini)", date: "2026",
-    details: "Submitted Water-Positive AI City, a concept in which AI data-centre campuses help recover and reuse urban water.",
-    image: "fund_my_crazy.jpg", caption: "Concept image made with Google Gemini" },
-];
-// =========================
-</script>
-<script>
-const user = (typeof GITHUB_USERNAME === "string" && GITHUB_USERNAME) ||
-  (location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "");
+<main class="wrap">
+<h1 class="title">Projects</h1>
+<div class="filters"><button data-pick="all">All</button><button data-pick="software">Software utility</button><button data-pick="hardware">Hardware utility</button></div>
+<p id="status" class="muted" role="status">Loading projects…</p>
+<div id="list"></div>
+</main>
+</div>
+<div id="p-events" class="pg">
 
-function el(tag, text, href) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (href) { node.href = href; node.target = "_blank"; node.rel = "noopener"; }
-  return node;
+<main class="wrap">
+<h1 class="title">Events</h1>
+<div class="events">
+      <article>
+        <h3>Inter Foundry &amp; Inter DieCast Expo</h3>
+        <p class="muted">September 2026, CODISSIA, Coimbatore</p>
+        <p>Attended as a student visitor, exploring how data analytics can find lost time in manufacturing.</p>
+        <p><a href="https://github.com/havishkamal/Manufacturing-Time-Analyzer">View prototype code</a></p>
+        <img src="foundry_expo.jpg" alt="My student visitor badge">
+      </article>
+      <article>
+        <h3>Fund My Crazy 2026 (Google Gemini)</h3>
+        <p class="muted">2026</p>
+        <p>Submitted Water-Positive AI City, a concept where AI data-centre campuses help recover and reuse urban water.</p>
+        <img src="fund_my_crazy.jpg" alt="Concept image made with Google Gemini">
+      </article>
+    </div>
+</main>
+</div>
+<div id="p-contact" class="pg">
+
+<main class="wrap">
+<h1 class="title">Get in touch</h1>
+<p>Feedback, ideas and industry conversations are welcome.</p>
+<div class="cards">
+<a class="card" href="mailto:rhkatlier@gmail.com"><h3>Email</h3>rhkatlier@gmail.com</a>
+<a class="card" href="https://github.com/havishkamal"><h3>GitHub</h3>See my code</a>
+<a class="card hw" href="https://www.linkedin.com/in/havishkamal-rajnirmal-3a7433421/"><h3>LinkedIn</h3>Connect with me</a></div>
+</main>
+</div>
+<footer class="wrap muted">© 2026 Havish Kamal. Build, simplify, optimize.</footer>
+<script>const USER = "havishkamal", KEY = "projects-v1";
+const TOPICS = { "software-utility": "software", "hardware-utility": "hardware" };
+const list = document.getElementById("list"), status = document.getElementById("status");
+let projects = [], pick = ["software","hardware"].includes(location.hash.slice(1)) ? location.hash.slice(1) : "all", loaded = false;
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+function link(text, url) { const a = el("a", text); a.href = url; return a; }
+
+function render() {
+  if (!loaded) return;
+  const shown = projects.filter(p => pick === "all" || p.kind === pick);
+  list.replaceChildren(...shown.map(p => {
+    const row = el("article", "", "row"), body = el("div");
+    body.append(el("h3", p.name), el("p", p.about), link("View code", p.url));
+    if (/^https?:\/\//.test(p.live)) body.append(link("Open tool", p.live));
+    row.append(el("div", p.kind === "hardware" ? "Hardware utility" : "Software utility", "kind" + (p.kind === "hardware" ? " hw" : "")), body);
+    return row;
+  }));
+  status.textContent = shown.length ? "" : "No projects in this category yet. New tools are on the way.";
 }
 
-function showTab() {
-  const ids = ["about", "projects", "skills", "events", "contact"];
-  const current = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
-  ids.forEach(id => document.getElementById(id).hidden = id !== current);
-  document.querySelectorAll("nav a").forEach(a => {
-    if (a.hash === "#" + current) a.setAttribute("aria-current", "page");
-    else a.removeAttribute("aria-current");
-  });
-}
-addEventListener("hashchange", showTab);
-showTab();
+const press = () => document.querySelectorAll("button[data-pick]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pick === pick));
+press();
+document.querySelectorAll("[data-pick]").forEach(c => c.addEventListener("click", () => {
+  pick = c.dataset.pick;
+  press();
+  render();
+}));
 
-// Projects: every public repository with the topic "portfolio"
-async function loadProjects() {
-  const status = document.getElementById("status");
-  if (!user) return;
+async function load() {
   try {
-    const res = await fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=created`);
+    const res = await fetch(`https://api.github.com/users/${USER}/repos?per_page=100&sort=created`);
     if (!res.ok) throw new Error(res.status);
-    const repos = (await res.json()).filter(r => (r.topics || []).includes("portfolio"));
-    repos.forEach(r => {
-      const card = el("article");
-      card.className = "card";
-      const [about, skills] = (r.description || "").split(/skills learnt\s*:/i);
-      card.append(el("h3", r.name.replace(/[-_]/g, " ")), el("p", about.trim()));
-      if (skills) card.append(el("p", "Skills learnt: " + skills.trim()));
-      card.append(el("a", "View code", r.html_url));
-      if (/^https?:\/\//.test(r.homepage || "")) card.append(el("a", "Live demo", r.homepage));
-      document.getElementById("list").append(card);
+    projects = (await res.json()).flatMap(r => {
+      const topic = (r.topics || []).find(t => TOPICS[t]);
+      return topic ? [{
+        name: r.name.replace(/[-_]/g, " "),
+        about: (r.description || "").split(/skills\s*learn(?:t|ed)\s*:?/i)[0].trim(),
+        url: r.html_url, live: r.homepage || "", kind: TOPICS[topic]
+      }] : [];
     });
+    loaded = true;
+    try { localStorage.setItem(KEY, JSON.stringify(projects)); } catch (e) {}
   } catch (e) {
-    status.textContent = "Projects could not be loaded. Please try again later.";
+    try { const saved = JSON.parse(localStorage.getItem(KEY)); if (saved) { projects = saved; loaded = true; } } catch (e2) {}
+  }
+  if (loaded) render();
+  else {
+    status.textContent = "Projects could not be loaded right now. ";
+    status.append(link("See them on GitHub", `https://github.com/${USER}?tab=repositories`));
   }
 }
-loadProjects();
-
-const events = typeof EVENTS === "undefined" ? [] : EVENTS;
-events.forEach(e => {
-  const card = el("article");
-  card.className = "card";
-  card.append(el("h3", e.name), el("p", e.date), el("p", e.details));
-  if (e.link) card.append(el("a", "View prototype code (in progress)", e.link));
-  if (e.image) {
-    const img = el("img");
-    img.alt = "";
-    // If the picture fails to load, ask for a fresh copy once
-    img.onerror = () => { img.onerror = null; img.src = e.image + "?v=" + Date.now(); };
-    img.src = e.image;
-    img.style.maxWidth = "100%";
-    img.style.display = "block";
-    card.style.gridColumn = "1 / -1";
-    card.append(img, el("p", e.caption || ""));
-  }
-  document.getElementById("eventlist").append(card);
-});
-document.getElementById("noevents").hidden = events.length > 0;
-
-const contacts = [];
-if (typeof EMAIL === "string" && EMAIL) contacts.push(el("a", "Email", "mailto:" + EMAIL));
-if (user) contacts.push(el("a", "GitHub", "https://github.com/" + user));
-if (typeof LINKEDIN === "string" && LINKEDIN) contacts.push(el("a", "LinkedIn", LINKEDIN));
-if (contacts.length) {
-  const box = document.getElementById("links");
-  box.textContent = "";
-  contacts.forEach(a => box.append(a, " \u00a0 "));
-}
+load();
 </script>
-</body>
-</html>
+<script>
+const TABS=["home","projects","events","contact"];
+function show(){
+  let n=location.hash.slice(1),kind="";
+  if(n==="software"||n==="hardware"){kind=n;n="projects"}
+  if(!TABS.includes(n))n="home";
+  const id=n==="home"?"index":n;
+  document.querySelectorAll(".pg").forEach(p=>p.hidden=p.id!=="p-"+id);
+  document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+n?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  if(kind)document.querySelector('button[data-pick="'+kind+'"]').click();
+  scrollTo(0,0);
+}
+addEventListener("hashchange",show);show();
+</script></body></html>
