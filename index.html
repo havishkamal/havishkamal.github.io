@@ -36,6 +36,8 @@ button{font:inherit;padding:.35rem 1.1rem;border:1px solid var(--line);backgroun
 button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 .events img{width:100%;height:14rem;object-fit:contain}
 footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:1.5rem}
+.ico{width:2.4rem;height:2.4rem;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hw .ico,.ico.hw{stroke:var(--hw)}
 </style></head><body><div class="top"><nav class="wrap"><a href="#home">Havish Kamal</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#events">Events</a><a href="#contact">Contact</a></nav></div><div id="p-index" class="pg">
 <header class="hero"><div class="wrap"><h1>Tools that make computing simpler</h1>
 <p>I’m Havish Kamal, a utility tools developer building for software and the hardware it runs on.</p>
@@ -43,8 +45,8 @@ footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:1.5rem
 <main class="wrap">
 <h2>What I build</h2>
 <div class="cards">
-<a class="card" href="#software"><h3>Software utilities</h3>Productivity, developer and file tools that save you time.</a>
-<a class="card hw" href="#hardware"><h3>Hardware utilities</h3>Monitoring, diagnostics and system information for your computer.</a>
+<a class="card" href="#software"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><h3>Software utilities</h3>Productivity, developer and file tools that save you time.</a>
+<a class="card hw" href="#hardware"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/></svg><h3>Hardware utilities</h3>Monitoring, diagnostics and system information for your computer.</a>
 </div>
 </main>
 </div>
@@ -113,12 +115,26 @@ function el(tag, text, cls) {
 }
 function link(text, url) { const a = el("a", text); a.href = url; return a; }
 
+const ICONS = {
+  pdf: '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6"/>',
+  link: '<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+  weather: '<path d="M7 18h10a4 4 0 0 0 0-8 6 6 0 0 0-11.5 1.5A3.5 3.5 0 0 0 7 18z"/>',
+  software: '<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+  hardware: '<path d="M7 7h10v10H7zM10 10h4v4h-4zM9 3v4M15 3v4M9 17v4M15 17v4M3 9h4M3 15h4M17 9h4M17 15h4"/>'
+};
+// New repositories get their category icon automatically
+const BY_REPO = { "scroll-to-pdf": "pdf", "url-shortner": "link", "Weather-Dashboard": "weather" };
+function icon(p) {
+  const t = document.createElement("template");
+  t.innerHTML = `<svg class="ico${p.kind === "hardware" ? " hw" : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[BY_REPO[p.url.split("/").pop()] || p.kind]}</svg>`;
+  return t.content.firstChild;
+}
 function render() {
   if (!loaded) return;
   const shown = projects.filter(p => pick === "all" || p.kind === pick);
   list.replaceChildren(...shown.map(p => {
     const row = el("article", "", "row"), body = el("div");
-    body.append(el("h3", p.name), el("p", p.about), link("View code", p.url));
+    body.append(icon(p), el("h3", p.name), el("p", p.about), link("View code", p.url));
     if (/^https?:\/\//.test(p.live)) body.append(link("Open tool", p.live));
     row.append(el("div", p.kind === "hardware" ? "Hardware utility" : "Software utility", "kind" + (p.kind === "hardware" ? " hw" : "")), body);
     return row;
