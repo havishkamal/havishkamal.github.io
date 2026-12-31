@@ -1,23 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Havish Kamal | Utility Tools Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4f7fc;--panel:#fff;--text:#0c1a30;--muted:#51617a;--line:#d8e1ee;--accent:#1558d6;--hw:#00707f}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#071120;--panel:#0f1f39;--text:#e8f0fb;--muted:#9fb1cc;--line:#203655;--accent:#6ea8ff;--hw:#3fd6e8}}
+:root{color-scheme:dark;--bg:#33281a;--panel:#3f3221;--text:#f6ead2;--muted:#cfbd9b;--line:#5c4a31;--accent:#e3bd7c;--hw:#e3bd7c}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:1.07rem/1.65 "Source Sans 3",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .7rem}
+body{margin:0;background:var(--bg);color:var(--text);font:1.07rem/1.65 "Space Grotesk",system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.2;margin:0 0 .7rem}
 a{color:var(--accent)}
-a:focus-visible,button:focus-visible{outline:3px solid #3fd6e8;outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid #e3bd7c;outline-offset:2px}
 .wrap{width:100%;max-width:68rem;margin:auto;padding-left:1.25rem;padding-right:1.25rem}
-.top{background:#081426;position:sticky;top:0;z-index:2}
+.top{background:#2a2014;position:sticky;top:0;z-index:2}
 nav{display:flex;flex-wrap:wrap;gap:.4rem;padding-top:.8rem;padding-bottom:.8rem;align-items:center}
-nav a{color:#b4c5e0;text-decoration:none;padding:.25rem .8rem;border-radius:.4rem}
-nav a:first-child{margin-right:auto;color:#fff;font:700 1.1rem Sora,sans-serif;padding-left:0}
-nav a:hover,nav a[aria-current]{color:#fff;background:#1a3358}
-.hero{background:linear-gradient(130deg,#081426 45%,#10366b);color:#e8f0fb;padding:5rem 0}
+nav a{color:#d8c8a8;text-decoration:none;padding:.25rem .8rem;border-radius:.4rem}
+nav a:first-child{margin-right:auto;color:#fff8ea;font:700 1.1rem "Space Grotesk",sans-serif;padding-left:0}
+nav a:hover,nav a[aria-current]{color:#fff8ea;background:#4d3c26}
+.hero{background:linear-gradient(130deg,#2a2014 45%,#6e5234);color:#f6ead2;padding:5rem 0}
 .hero h1{font-size:clamp(2.3rem,6.5vw,4.2rem);max-width:16ch}
-.hero p{color:#b4c5e0;max-width:36rem;font-size:1.2rem}
-.btn{display:inline-block;background:#3fd6e8;color:#061221;font-weight:600;text-decoration:none;padding:.6rem 1.3rem;border-radius:.4rem;margin:1rem .75rem 0 0}
-.btn.ghost{background:none;color:#e8f0fb;border:1px solid #5a7bab}
+.hero p{color:#d8c8a8;max-width:36rem;font-size:1.2rem}
+.btn{display:inline-block;background:#e3bd7c;color:#2a2014;font-weight:600;text-decoration:none;padding:.6rem 1.3rem;border-radius:.4rem;margin:1rem .75rem 0 0}
+.btn.ghost{background:none;color:#f6ead2;border:1px solid #a48d66}
 main{flex:1;padding-top:3rem;padding-bottom:4rem}
 h1.title{font-size:2.4rem}
 .cards,#list,.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.25rem;margin-top:1.5rem}
@@ -38,10 +38,34 @@ button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
 footer{border-top:1px solid var(--line);padding-top:1.5rem;padding-bottom:1.5rem}
 .ico{width:2.4rem;height:2.4rem;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hw .ico,.ico.hw{stroke:var(--hw)}
+.top{background:#33281a;border-bottom:1px solid var(--line)}
+nav a{color:var(--muted);font-size:1rem}
+nav a:hover,nav a[aria-current]{color:var(--text);background:var(--panel)}
+nav a:first-child,nav a:first-child[aria-current]{background:none;color:var(--text)}
+.hero{background:var(--bg);color:var(--text);padding:6rem 0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.5rem);letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.15rem}
+.hero .eyebrow{color:var(--accent);font-size:.85rem;font-weight:600;letter-spacing:.2em;margin:0 0 1rem}
+.hero svg{width:17rem;fill:none;stroke:var(--accent);stroke-width:1.5}
+@media(max-width:52rem){.hero .wrap{grid-template-columns:1fr}.hero svg{display:none}}
+.btn{background:var(--accent);color:var(--bg)}
+.btn.ghost{color:var(--text);border-color:var(--line)}
+.card{border-top:1px solid var(--line)}
+.card.hw{border-top-color:var(--line)}
+h2{font-size:1.6rem}
+.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(0,29rem)}
+.hero svg{width:100%}
+.hero h1{text-transform:uppercase;letter-spacing:0;max-width:none}
+.hero .eyebrow{font-size:1.15rem;letter-spacing:.22em;margin:.25rem 0 0}
+.hero .eyebrow::after{content:"";display:block;width:3rem;height:3px;background:var(--accent);margin:1.5rem 0}
+.hero p.tag{font-size:.9rem;letter-spacing:.3em;margin:0 0 1.5rem}
+.hero{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='70' fill='none' stroke='%235c4a31'%3E%3Cpath d='M320 50H230L200 20H60'/%3E%3Ccircle cx='60' cy='20' r='3' fill='%23a48d66'/%3E%3C/svg%3E") right top no-repeat}
+@media(max-width:52rem){.hero .wrap{grid-template-columns:1fr}.hero svg{display:block}}
 </style></head><body><div class="top"><nav class="wrap"><a href="#home">Havish Kamal</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#events">Events</a><a href="#contact">Contact</a></nav></div><div id="p-index" class="pg">
-<header class="hero"><div class="wrap"><h1>Tools that make computing simpler</h1>
+<header class="hero"><div class="wrap"><div><h1>Havish Kamal</h1><p class="eyebrow">UTILITY TOOLS DEVELOPER</p><p class="tag">BUILD • SIMPLIFY • OPTIMIZE</p>
 <p>I’m Havish Kamal, a utility tools developer building for software and the hardware it runs on.</p>
-<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div></header>
+<a class="btn" href="#projects">See my projects</a><a class="btn ghost" href="#contact">Contact me</a></div><svg viewBox="0 0 470 230" aria-hidden="true"><rect x="10" y="30" width="200" height="130" rx="10"/><path d="M10 62H210M240 10V220" /><path stroke-width="6" stroke-linecap="round" d="M30 86h40M48 108h72M48 130h42"/><path stroke-width="6" stroke-linecap="round" stroke-opacity=".5" d="M82 86h72M134 108h46M102 130h66"/><rect x="310" y="40" width="120" height="100" rx="10"/><rect x="345" y="65" width="50" height="50" rx="4"/><path d="M330 40v-20M330 140v20M352 40v-20M352 140v20M374 40v-20M374 140v20M396 40v-20M396 140v20M418 40v-20M418 140v20M310 56h-20M430 56h20M310 73h-20M430 73h20M310 90h-20M430 90h20M310 107h-20M430 107h20M310 124h-20M430 124h20"/><g fill="#f6ead2" stroke="none" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1"><text x="110" y="205">SOFTWARE UTILITIES</text><text x="370" y="205">HARDWARE UTILITIES</text></g></svg></div></header>
 <main class="wrap">
 <h2>What I build</h2>
 <div class="cards">
